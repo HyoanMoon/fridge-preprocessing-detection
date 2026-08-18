@@ -117,21 +117,20 @@ class Pipeline:
         return out
 
 
-# The conditions the experiment compares. `baseline` must stay first and must
-# stay a no-op: every other number is only meaningful next to it.
+# The eight conditions the experiment compares (an ablation). `none` must stay
+# first and must stay a true no-op: every other number is only meaningful next
+# to it. Steps are turned on one and two at a time so a change can be traced to
+# a specific step rather than a bundle.
 CONDITIONS: list[Pipeline] = [
-    Pipeline("baseline (no preprocessing)"),
+    Pipeline("none (baseline)"),
     Pipeline("clahe", use_clahe=True),
     Pipeline("gamma", use_gamma=True),
-    Pipeline("white balance", use_white_balance=True),
+    Pipeline("white_balance", use_white_balance=True),
     Pipeline("denoise", use_denoise=True),
-    Pipeline("clahe + gamma", use_clahe=True, use_gamma=True),
-    Pipeline("clahe + white balance", use_clahe=True, use_white_balance=True),
-    Pipeline("clahe + gamma + wb", use_clahe=True, use_gamma=True, use_white_balance=True),
-    Pipeline("full + denoise", use_clahe=True, use_gamma=True,
+    Pipeline("clahe + white_balance", use_clahe=True, use_white_balance=True),
+    Pipeline("gamma + denoise", use_gamma=True, use_denoise=True),
+    Pipeline("full (clahe+wb+denoise)", use_clahe=True,
              use_white_balance=True, use_denoise=True),
-    Pipeline("full + denoise + sharpen", use_clahe=True, use_gamma=True,
-             use_white_balance=True, use_denoise=True, use_unsharp=True),
 ]
 
 

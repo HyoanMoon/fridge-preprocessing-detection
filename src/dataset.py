@@ -92,6 +92,12 @@ def load(images_dir: Path, labels_dir: Path, classes: list[str]) -> list[Sample]
     return samples
 
 
+def subset(samples: list[Sample], names) -> list[Sample]:
+    """Keep only samples whose file name is in `names` — used for the dev/test split."""
+    keep = set(names)
+    return [s for s in samples if s.name in keep]
+
+
 def describe(samples: list[Sample]) -> str:
     """Summarise the set — size, class balance, and how dark it actually is.
 
