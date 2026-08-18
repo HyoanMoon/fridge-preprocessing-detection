@@ -21,12 +21,14 @@ class Detection:
     box: Box
     label: str
     score: float = 1.0
+    image_id: int = 0   # a box may only match ground truth from the same image
 
 
 @dataclass(frozen=True)
 class Truth:
     box: Box
     label: str
+    image_id: int = 0
 
 
 @dataclass(frozen=True)
@@ -94,7 +96,7 @@ def match(
     for pred in kept:
         best, best_iou = None, 0.0
         for truth in unclaimed:
-            if truth.label != pred.label:
+            if truth.label != pred.label or truth.image_id != pred.image_id:
                 continue
             overlap = iou(pred.box, truth.box)
             if overlap > best_iou:
@@ -131,7 +133,7 @@ def average_precision(
     for pred in kept:
         best, best_iou = None, 0.0
         for truth in unclaimed:
-            if truth.label != pred.label:
+            if truth.label != pred.label or truth.image_id != pred.image_id:
                 continue
             overlap = iou(pred.box, truth.box)
             if overlap > best_iou:
@@ -208,5 +210,23 @@ def format_table(reports: list[Report]) -> str:
         lines.append(
             f"{r.name:<28}{c.precision:>10.3f}{c.recall:>9.3f}{c.f1:>8.3f}"
             f"{r.mean_ap:>9.3f}{c.tp:>5}{c.fp:>5}{c.fn:>5}"
+        )
+    return "\n".join(lines)
+
+
+def format_per_class(report: Report) -> str:
+    """Per-class precision / recall / F1 / AP with raw TP/FP/FN.
+
+    The overall number says whether preprocessing helped; this says *where* —
+    a gain concentrated in dark-prone classes (bottle, bowl) reads very
+    differently from one spread evenly, and only the breakdown shows it.
+    """
+    head = f"  {'class':<12}{'P':>7}{'R':>7}{'F1':>7}{'AP':>7}{'TP':>5}{'FP':>5}{'FN':>5}"
+    lines = [head, "  " + "-" * (len(head) - 2)]
+    for label in sorted(report.per_class):
+        c = report.per_class[label]
+        lines.append(
+            f"  {label:<12}{c.precision:>7.2f}{c.recall:>7.2f}{c.f1:>7.2f}"
+            f"{report.ap.get(label, 0.0):>7.2f}{c.tp:>5}{c.fp:>5}{c.fn:>5}"
         )
     return "\n".join(lines)
