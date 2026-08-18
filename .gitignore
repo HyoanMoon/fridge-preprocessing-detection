@@ -8,3 +8,4 @@ data/eval/images/
 results/overlays/
 !data/eval/samples/
 .DS_Store
+docs/interview-prep-KR.md
