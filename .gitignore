@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.pt
+data/raw/
+data/eval/images/
+results/overlays/
+!data/eval/samples/
+.DS_Store
