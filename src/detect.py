@@ -24,9 +24,8 @@ import metrics as m
 # refrigerator is noise, and counting it as a false positive would punish the
 # preprocessing for something it has no bearing on.
 FRIDGE_CLASSES = {
-    "bottle", "cup", "bowl", "wine glass",
-    "banana", "apple", "orange", "broccoli", "carrot",
-    "sandwich", "hot dog", "pizza", "donut", "cake",
+    "bottle", "cup", "bowl",
+    "apple", "orange", "banana", "carrot", "broccoli",
 }
 
 
