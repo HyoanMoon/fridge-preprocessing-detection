@@ -23,14 +23,18 @@ and no fine-tuning happens in this project. Renaming them would introduce a
 mapping step whose errors would be indistinguishable from the detector's.
 
 ```
-bottle  cup  bowl  wine glass
-banana  apple  orange  broccoli  carrot
-sandwich  hot dog  pizza  donut  cake
+bottle  cup  bowl
+apple  orange  banana  carrot  broccoli
 ```
 
+These eight are the COCO classes that actually appear in a fridge. The list is
+deliberately narrow: the experiment measures whether preprocessing helps the
+detector on things it *can* recognise, so classes the model was never taught
+are kept out of the answer key entirely.
+
 Anything outside this list is not labelled and is excluded from scoring. Eggs,
-cheese, packaged meat and jars have no COCO class; labelling them would score
-the detector for a class it was never taught.
+cheese, packaged meat, tofu, kimchi tubs and cartons have no COCO class;
+labelling them would score the detector for a class it was never taught.
 
 ## What gets a box
 
@@ -64,7 +68,7 @@ the detector for a class it was never taught.
 | An apple in an opaque bag | none | Cannot be identified without moving it |
 | A reflection of a bottle in the glass shelf | none | Not an object |
 | A cut half of an orange | `orange` | Still the same object class |
-| A glass of juice | `cup` or `wine glass` | Whichever shape it actually is |
+| A glass of juice | `cup` | A cup-shaped vessel; `wine glass` is not in our set |
 | An object mostly out of frame, tip visible | none | Not identifiable (rule 4) |
 
 ## When the guide does not decide it
