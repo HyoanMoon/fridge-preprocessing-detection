@@ -1,0 +1,8 @@
+bottle
+cup
+bowl
+apple
+orange
+banana
+carrot
+broccoli

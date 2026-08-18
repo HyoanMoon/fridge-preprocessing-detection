@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.pt
 data/raw/
+data/coco_src/
 data/eval/images/
 results/overlays/
 !data/eval/samples/
