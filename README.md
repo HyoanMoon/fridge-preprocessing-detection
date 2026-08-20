@@ -166,6 +166,11 @@ false negatives — the numbers say how much, the pictures say why.*
 - **False negatives and false positives are reported separately** — for an
   inventory, a miss (item absent from the list) and a false alarm (item that
   isn't there) are different failures, and F1 alone hides which is happening.
+- **The scoring is cross-checked against pycocotools.** `metrics.py` computes
+  mAP from scratch; [`src/verify_map.py`](src/verify_map.py) feeds the same
+  predictions and ground truth to the COCO team's reference scorer and gets the
+  identical mAP@0.5 (0.314), so the numbers here do not rest on a bespoke
+  implementation.
 
 ## Limits
 
